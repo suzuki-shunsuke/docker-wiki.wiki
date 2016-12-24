@@ -44,3 +44,13 @@ $ docker run -d -P \
 
 ## Creating and mounting a data volume container
 
+If you have some persistent data that you want to share between containers, or want to use from non-persistent containers, it’s best to create a named Data Volume Container, and then to mount the data from it.
+
+Let’s create a new named container with a volume to share. While this container doesn’t run an application, it reuses the training/postgres image so that all containers are using layers in common, saving disk space.
+
+コンテナ間で共有したい永続的なデータがある場合、名前付きのData Volume Containerを作成し、そのコンテナからデータをマウントするのがベストである。
+
+```
+$ docker create -v /dbdata --name dbstore training/postgres /bin/true
+$ docker run -d --volumes-from dbstore --name db1 training/postgres
+```
