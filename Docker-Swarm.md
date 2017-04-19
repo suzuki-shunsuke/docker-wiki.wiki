@@ -1,32 +1,47 @@
+* https://docs.docker.com/engine/swarm/
+* http://docs.docker.jp/compose/swarm.html
+* http://docker-k8s-lab.readthedocs.io/en/latest/docker/docker-etcd.html
+* https://coreos.com/etcd/
+* http://knowledge.sakura.ad.jp/knowledge/4786/
+* http://knowledge.sakura.ad.jp/knowledge/5197/
+
+## 前提
+
+* マルチホスト
+* Docker Compose と組み合わせて使う
+* KVSとしてetcdを使う
+* Manager Node 3台、Worker Node 2台
+* CentOS
+
+## Nodeの作成
+
+最初のMaster Node で
+
 ```
-# 最初のManagerでswarmの初期化
-$ docker swarm init --advertise-addr IPアドレス
-# Tokenには Manager 用と Worker用がある
-# ManagerはstaticなIPを持っているべき
-# Managerは3個ぐらい
-# PORTは2377
-$ docker swarm join --token TOKEN HOST:PORT
-# nodeの一覧
-$ docker node ls
-# serviceの作成
-# このserviceの定義をdocker composeを使って出来たら良かったんだけど、出来ない？
-# TODO: ボリュームについて調べる
-$ docker service create \
-    -e 環境変数 \
-    --mode ["replicated" | "global"] \  # デフォルトは"replicated" scaleで数を指定するか、各nodeに一個ずつ生成するか
-    --name サービス名  \
-    -p ポート  \
-    イメージ  \
-    COMMAND
-# サービスの一覧
-$ docker service ls
-# サービスの詳細
-$ docker service inspect サービス名
-# サービスの削除
-$ docker service rm サービス名
-# サービスのscale
-$ docker service scale サービス名=スケール数
-# サービスの更新
-# TODO: ダウンタイムなしでデプロイする方法を確認
-$ docker service update
+$ docker swarm init --advertise-addr <IP アドレス>
+```
+
+Nodeを追加する場合
+
+```
+$ docker swarm join-token [manager|worker]
+```
+
+を実行すると実行すべきコマンドが出力される。
+
+## docker daemonの設定の変更
+
+
+変更が終わったら再起動
+
+```
+$ systemctl restart docker
+```
+
+## serviceの作成
+
+https://docs.docker.com/engine/reference/commandline/stack_deploy/
+
+```
+$ docker stack deploy -c docker-compose.yml <stack名>
 ```
