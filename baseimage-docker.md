@@ -1,3 +1,5 @@
+https://github.com/phusion/baseimage-docker/blob/master/image/Dockerfile
+
 ## buildconfig
 
 環境変数の設定
@@ -38,3 +40,28 @@
   * vim-tiny
   * psmisc
   * setuser
+
+## fix_pam_bug
+
+* Fixes https://github.com/docker/docker/issues/6345
+* The Github is closed, but some apps such as pbuilder still triggers it.
+
+## cleanup
+
+* apt-get clean
+* rm
+  * /tmp/*
+  * /var/tmp/*
+  * /var/lib/apt/lists/*
+  * /etc/ssh/ssh_host_*
+
+## 環境変数
+
+### DEBIAN_FRONTEND
+
+teletype
+
+http://qiita.com/udzura/items/576c2c782adb241070bc
+
+> インストーラで使うユーザインタフェースを制御するものらしい。
+> DEBIAN_FRONTEND=noninteractive のときは、インタラクティブな設定をしなくなる（＝入力待ちでブロックしなくなる）ので、自動インストールの際には便利だとか。
