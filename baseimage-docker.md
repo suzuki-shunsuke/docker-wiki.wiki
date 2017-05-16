@@ -65,3 +65,14 @@ http://qiita.com/udzura/items/576c2c782adb241070bc
 
 > インストーラで使うユーザインタフェースを制御するものらしい。
 > DEBIAN_FRONTEND=noninteractive のときは、インタラクティブな設定をしなくなる（＝入力待ちでブロックしなくなる）ので、自動インストールの際には便利だとか。
+
+---
+
+## サービスの追加
+
+```
+/etc/service/<NAME>/run
+```
+
+単純にコマンドを書くとrootユーザーで実行される。
+`/sbin/setuser <ユーザー名> command` とすると指定したユーザーで実行される。
